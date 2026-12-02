@@ -1,0 +1,89 @@
+backend/
+│
+├── src/main/java/com/packguard/
+│   │
+│   ├── PackguardBackendApplication.java
+│   │
+│   ├── common/
+│   │   └── exception/
+│   │       ├── GlobalExceptionHandler.java
+│   │       ├── ResourceNotFoundException.java
+│   │       └── ApiErrorResponse.java
+│   │
+│   ├── user/
+│   │   ├── entity/
+│   │   │   ├── User.java
+│   │   │   └── Role.java
+│   │   ├── repository/
+│   │   │   └── UserRepository.java
+│   │   ├── service/
+│   │   │   └── UserService.java
+│   │   ├── controller/
+│   │   │   └── UserController.java
+│   │   └── dto/
+│   │       ├── UserRequest.java
+│   │       └── UserResponse.java
+│   │
+│   ├── auth/
+│   │   ├── controller/
+│   │   │   └── AuthController.java
+│   │   ├── service/
+│   │   │   └── AuthService.java
+│   │   └── dto/
+│   │       ├── LoginRequest.java
+│   │       └── LoginResponse.java
+│   │
+│   ├── security/
+│   │   ├── SecurityConfig.java
+│   │   └── JwtService.java
+│   │
+│   ├── order/
+│   │   ├── entity/
+│   │   │   ├── Order.java
+│   │   │   ├── OrderItem.java
+│   │   │   └── OrderStatus.java
+│   │   ├── repository/
+│   │   │   ├── OrderRepository.java
+│   │   │   └── OrderItemRepository.java
+│   │   ├── service/
+│   │   │   ├── OrderService.java
+│   │   │   └── OrderItemService.java
+│   │   ├── controller/
+│   │   │   └── OrderController.java
+│   │   └── dto/
+│   │       ├── OrderRequest.java
+│   │       ├── OrderResponse.java
+│   │       └── OrderItemRequest.java
+│   │
+│   ├── verification/
+│   │   ├── entity/
+│   │   │   ├── ItemVerification.java
+│   │   │   └── VerificationStatus.java
+│   │   ├── repository/
+│   │   │   └── VerificationRepository.java
+│   │   ├── service/
+│   │   │   └── VerificationService.java
+│   │   ├── controller/
+│   │   │   └── VerificationController.java
+│   │   └── dto/
+│   │       ├── VerificationRequest.java
+│   │       └── VerificationResponse.java
+│   │
+│   ├── storage/
+│   │   └── ImageStorageService.java
+│   │
+│   ├── ai/
+│   │   ├── AIClient.java
+│   │   ├── AIService.java
+│   │   └── dto/
+│   │       ├── AIRequest.java
+│   │       └── AIResponse.java
+│   │
+│   └── dispatch/
+│       ├── DispatchService.java
+│       └── DispatchController.java
+│
+└── src/main/resources/
+    ├── application.yml
+    └── db/migration/
+        └── V1__create_packguard_tables.sql
