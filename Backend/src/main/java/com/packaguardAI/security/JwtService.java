@@ -31,7 +31,6 @@ public class JwtService {
         this.expirationMs = expirationMs;
     }
 
-    // Generate JWT token
     public String generateToken(
             String username,
             Collection<? extends GrantedAuthority> authorities) {
@@ -54,14 +53,10 @@ public class JwtService {
                 .signWith(signingKey)
                 .compact();
     }
-
-    // Extract email from token
     public String extractUsername(String token) {
 
         return extractAllClaims(token).getSubject();
     }
-
-    // Validate token
     public boolean isTokenValid(
             String token,
             org.springframework.security.core.userdetails.UserDetails userDetails) {
@@ -72,8 +67,6 @@ public class JwtService {
                 && claims.getExpiration().after(new Date())
                 && userDetails.isEnabled();
     }
-
-    // Extract all token claims and verify the signature
     private Claims extractAllClaims(String token) {
 
         return Jwts.parser()
