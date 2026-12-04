@@ -26,16 +26,20 @@ public class OrderService {
     private final OrderRepository orderRepository;
 
     private final UserRepository userRepository;
+    
+    private final VerificationService verificationService;
 
     public OrderService(
             OrderRepository orderRepository,
-            UserRepository userRepository) {
+            UserRepository userRepository,
+            VerificationService verificationService) {
 
         this.orderRepository = orderRepository;
         this.userRepository = userRepository;
+        this.verificationService = verificationService;
     }
 
-    // Create order
+  
     @Transactional
     public OrderResponse createOrder(
             OrderRequest request,
@@ -68,7 +72,6 @@ public class OrderService {
         order.setOrderStatus(OrderStatus.RECEIVED);
         order.setCreatedBy(user);
 
-        // Add products to order
         for (OrderItemRequest itemRequest : request.items()) {
 
             OrderItem item = new OrderItem();
@@ -90,6 +93,7 @@ public class OrderService {
         }
 
         Order savedOrder = orderRepository.save(order);
+        verificationService.createUnitsForOrder(savedOrder);
 
         return convertToResponse(savedOrder);
     }
