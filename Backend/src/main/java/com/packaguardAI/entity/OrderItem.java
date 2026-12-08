@@ -44,7 +44,7 @@ public class OrderItem {
     private String expectedImage;
 
     @JdbcTypeCode(SqlTypes.JSON)
-    @Column(name = "expected_specs", columnDefinition = "json")
+    @Column(name = "expected_specs", columnDefinition = "jsonb")
     private Map<String, Object> expectedSpecs;
 
     @Column(nullable = false)

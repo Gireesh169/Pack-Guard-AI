@@ -58,7 +58,7 @@ public class ItemVerification {
             VerificationStatus.PENDING;
 
     @JdbcTypeCode(SqlTypes.JSON)
-    @Column(name = "ai_result", columnDefinition = "json")
+    @Column(name = "ai_result", columnDefinition = "jsonb")
     private Map<String, Object> aiResult;
 
     @Column(name = "attempt_count", nullable = false)

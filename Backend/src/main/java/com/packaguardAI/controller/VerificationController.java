@@ -21,6 +21,7 @@ import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.packaguardAI.ai.AIService;
 import com.packaguardAI.dto.VerificationRequest;
 import com.packaguardAI.dto.VerificationResponse;
 import com.packaguardAI.service.VerificationService;
@@ -34,14 +35,18 @@ public class VerificationController {
 
     private final VerificationService verificationService;
     private final ImageStorageService imageStorageService;
-
+    private final AIService aiService;
     public VerificationController(
             VerificationService verificationService,
-            ImageStorageService imageStorageService) {
+            ImageStorageService imageStorageService,
+            AIService aiService) {
 
         this.verificationService = verificationService;
         this.imageStorageService = imageStorageService;
+        this.aiService = aiService;
     }
+
+    
 
     @GetMapping("/items/{itemId}/verifications")
     @PreAuthorize("hasAnyRole('ADMIN', 'SELLER')")
@@ -123,5 +128,21 @@ public class VerificationController {
                                 .toString()
                 )
                 .body(image);
+    }
+    @PostMapping("/verifications/{id}/analyze")
+    @PreAuthorize("hasAnyRole('ADMIN', 'SELLER')")
+    public ResponseEntity<VerificationResponse> analyzeProduct(
+
+            @PathVariable String id,
+
+            @AuthenticationPrincipal UserDetails userDetails) {
+
+        VerificationResponse response =
+                aiService.analyzeProduct(
+                        id,
+                        userDetails.getUsername()
+                );
+
+        return ResponseEntity.ok(response);
     }
 }

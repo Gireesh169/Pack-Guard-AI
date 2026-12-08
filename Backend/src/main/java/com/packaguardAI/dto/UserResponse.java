@@ -4,7 +4,11 @@ package com.packaguardAI.dto;
 
 import java.time.LocalDateTime;
 
-import javax.management.relation.Role;
+import com.packaguardAI.entity.Role;
+
+
+
+
 
 public record UserResponse(
 

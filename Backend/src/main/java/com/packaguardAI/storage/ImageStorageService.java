@@ -42,7 +42,6 @@ public class ImageStorageService {
                 .normalize();
     }
 
-    // Create storage folder when application starts
     @PostConstruct
     public void initializeStorage() {
 
@@ -61,7 +60,6 @@ public class ImageStorageService {
         }
     }
 
-    // Validate and save verification image
     public String storeVerificationImage(MultipartFile file) {
 
         if (file == null || file.isEmpty()) {
@@ -112,8 +110,6 @@ public class ImageStorageService {
             );
         }
     }
-
-    // Check actual image format and dimensions
     private String validateAndGetExtension(MultipartFile file)
             throws IOException {
 
@@ -183,7 +179,7 @@ public class ImageStorageService {
         }
     }
 
-    // Retrieve stored image
+ 
     public Resource loadImage(String storageKey) {
 
         if (storageKey == null ||
@@ -231,7 +227,7 @@ public class ImageStorageService {
         }
     }
 
-    // Determine image response type
+   
     public MediaType getMediaType(String storageKey) {
 
         if (storageKey.endsWith(".png")) {

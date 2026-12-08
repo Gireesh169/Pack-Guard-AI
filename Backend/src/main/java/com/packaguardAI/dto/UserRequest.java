@@ -1,6 +1,8 @@
 package com.packaguardAI.dto;
 
-import javax.management.relation.Role;
+
+
+import com.packaguardAI.entity.Role;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

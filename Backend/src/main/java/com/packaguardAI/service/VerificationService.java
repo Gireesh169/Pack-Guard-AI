@@ -1,7 +1,9 @@
 package com.packaguardAI.service;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -201,5 +203,49 @@ public class VerificationService {
         }
 
         return verification.getCapturedImage();
+    }
+
+    @Transactional
+    public VerificationResponse saveAIResult(
+            String verificationId,
+            Map<String, Object> aiResult,
+            VerificationStatus status,
+            String userEmail) {
+
+        ItemVerification verification =
+                verificationRepository.findById(verificationId)
+                        .orElseThrow(() ->
+                                new ResourceNotFoundException(
+                                        "Verification record not found"
+                                )
+                        );
+
+        if (verification.getVerificationStatus()
+                == VerificationStatus.PASS) {
+
+            throw new IllegalStateException(
+                    "Product has already passed verification"
+            );
+        }
+
+        User user = userRepository.findByEmail(userEmail)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "User not found"
+                        )
+                );
+
+        verification.setAiResult(aiResult);
+
+        verification.setVerificationStatus(status);
+
+        verification.setVerifiedBy(user);
+
+        verification.setVerifiedAt(LocalDateTime.now());
+
+        ItemVerification saved =
+                verificationRepository.save(verification);
+
+        return convertToResponse(saved);
     }
 }

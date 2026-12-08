@@ -1,7 +1,7 @@
 package com.packaguardAI.entity;
 
 
-public enum UserRole {
+public enum Role {
 
     ADMIN,
     SELLER

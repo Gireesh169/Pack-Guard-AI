@@ -109,7 +109,6 @@ public class UserService {
 
 
     private UserResponse convertToResponse(User user) {
-
         return new UserResponse(
                 user.getUserId(),
                 user.getFullName(),
@@ -118,5 +117,6 @@ public class UserService {
                 user.isActive(),
                 user.getCreatedAt()
         );
+    
     }
 }
